@@ -1,0 +1,6 @@
+{
+  "name": "Apex Coaching — التدريب الشخصي والأونلاين كوتشينج",
+  "description": "منصة متكاملة للتدريب الشخصي والأونلاين كوتشينج وبرامج التغذية المخصصة ومتابعة التطور.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

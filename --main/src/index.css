@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --navy-deep: #061b32;
+    --navy-card: #092642;
+    --cyan-electric: #39d5f5;
+    --cyan-light: #8cebff;
+    --ink-white: #f4f8fc;
+    --ink-muted: #a8b8c8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    background-color: #061b32;
+    color: #f4f8fc;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.font-athletic {
+  font-family: 'Barlow Condensed', 'Cairo', sans-serif;
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.cyan-glow-card {
+  box-shadow: 0 0 38px rgba(57, 213, 245, 0.24);
+}
+
+.cyan-glow-cta {
+  box-shadow: 0 10px 28px rgba(57, 213, 245, 0.28);
+}
+
+.cyan-glow-cta:hover {
+  box-shadow: 0 14px 34px rgba(57, 213, 245, 0.42);
+}
+
+/* Custom subtle grid texture matching athletic studio branding */
+.bg-athletic-grid {
+  background-image:
+    linear-gradient(to right, rgba(57, 213, 245, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(57, 213, 245, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
