@@ -1,5 +1,5 @@
-import { ArrowDown, ArrowUp, Plus, Save, Trash2 } from 'lucide-react';
-import { useState, type FormEvent } from 'react';
+import { ArrowDown, ArrowUp, Pencil, Plus, Save, Trash2, X } from 'lucide-react';
+import { useRef, useState, type FormEvent } from 'react';
 import type {
   CoachingPackage,
   FaqItem,
@@ -316,15 +316,27 @@ export function AdminTransformationsPanel({
   const [story, setStory] = useState('');
   const [testimonialQuote, setTestimonialQuote] = useState('');
   const [error, setError] = useState('');
+  const [success, setSuccess] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement | null>(null);
 
   async function handleAdd(e: FormEvent) {
     e.preventDefault();
     setError('');
+    setSuccess('');
     setSubmitting(true);
     try {
-      const res = await fetch('/api/admin/transformations', {
-        method: 'POST',
+      const editingItem = editingId ? items.find((item) => item.id === editingId) : undefined;
+      if (editingId && !editingItem) {
+        setError('تعذر العثور على التحول المطلوب تعديله');
+        return;
+      }
+
+      const res = await fetch(
+        editingId ? `/api/admin/transformations/${editingId}` : '/api/admin/transformations',
+        {
+        method: editingId ? 'PUT' : 'POST',
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${token}`,
@@ -339,17 +351,26 @@ export function AdminTransformationsPanel({
           mainGoal,
           story,
           testimonialQuote,
-          isPublished: true,
+          isPublished: editingItem?.isPublished ?? true,
+          sortOrder: editingItem?.sortOrder ?? 1,
         }),
-      });
+        },
+      );
       const data = (await res.json()) as { transformation?: TransformationItem; error?: string };
       if (!res.ok || !data.transformation) {
-        setError(data.error || 'تعذر إضافة التحول');
+        setError(data.error || (editingId ? 'تعذر تحديث التحول' : 'تعذر إضافة التحول'));
         return;
       }
-      const next = [...items, data.transformation];
+      const next = editingId
+        ? items.map((item) => (item.id === editingId ? data.transformation! : item))
+        : [...items, data.transformation];
       setItems(next);
       onUpdated(next);
+      if (editingId) {
+        setSuccess('تم تحديث بيانات التحول بنجاح');
+        cancelEdit();
+        return;
+      }
       setClientName('');
       setBeforeImageUrl('');
       setAfterImageUrl('');
@@ -358,11 +379,42 @@ export function AdminTransformationsPanel({
       setDurationLabel('');
       setStory('');
       setTestimonialQuote('');
+      setSuccess('تمت إضافة التحول للمعرض بنجاح');
     } catch {
       setError('فشل الاتصال بالخادم');
     } finally {
       setSubmitting(false);
     }
+  }
+
+  function startEditing(item: TransformationItem) {
+    setEditingId(item.id);
+    setClientName(item.clientName);
+    setBeforeImageUrl(item.beforeImageUrl);
+    setAfterImageUrl(item.afterImageUrl);
+    setStartingWeight(item.startingWeight);
+    setFinalWeight(item.finalWeight);
+    setDurationLabel(item.durationLabel);
+    setMainGoal(item.mainGoal);
+    setStory(item.story);
+    setTestimonialQuote(item.testimonialQuote);
+    setError('');
+    setSuccess('');
+    formRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function cancelEdit() {
+    setEditingId(null);
+    setClientName('');
+    setBeforeImageUrl('');
+    setAfterImageUrl('');
+    setStartingWeight('');
+    setFinalWeight('');
+    setDurationLabel('');
+    setMainGoal('Fat Loss');
+    setStory('');
+    setTestimonialQuote('');
+    setError('');
   }
 
   async function handleDelete(id: string) {
@@ -374,6 +426,7 @@ export function AdminTransformationsPanel({
       const next = items.filter((i) => i.id !== id);
       setItems(next);
       onUpdated(next);
+      if (editingId === id) cancelEdit();
     }
   }
 
@@ -404,9 +457,16 @@ export function AdminTransformationsPanel({
       </div>
 
       <form
+        id="transformation-form"
+        ref={formRef}
         onSubmit={handleAdd}
         className="grid gap-4 rounded-2xl border border-[#39D5F5]/25 bg-[#092642]/75 p-6 md:grid-cols-2"
       >
+        <div className="md:col-span-2">
+          <h3 className="text-sm font-bold text-[#F4F8FC]">
+            {editingId ? 'تعديل بيانات التحول' : 'إضافة تحول جديد'}
+          </h3>
+        </div>
         <div>
           <label className="block text-xs text-[#A8B8C8]">اسم المتدرب أو اللقب *</label>
           <input
@@ -531,16 +591,43 @@ export function AdminTransformationsPanel({
             {error}
           </div>
         )}
+        {success && (
+          <div
+            role="status"
+            className="md:col-span-2 rounded-xl border border-[#39D5F5]/30 bg-[#39D5F5]/10 px-4 py-2 text-xs text-[#8CEBFF]"
+          >
+            {success}
+          </div>
+        )}
 
-        <div className="md:col-span-2">
+        <div className="flex flex-wrap gap-2 md:col-span-2">
           <button
             type="submit"
             disabled={submitting}
             className="inline-flex items-center gap-2 rounded-xl bg-[#39D5F5] px-5 py-2.5 text-sm font-bold text-[#061B32] hover:bg-[#8CEBFF] cursor-pointer"
           >
-            <Plus className="h-4 w-4" />
-            <span>{submitting ? 'جاري الإضافة...' : 'إضافة التحول للمعرض'}</span>
+            {editingId ? <Save className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+            <span>
+              {submitting
+                ? editingId
+                  ? 'جاري الحفظ...'
+                  : 'جاري الإضافة...'
+                : editingId
+                  ? 'حفظ التعديلات'
+                  : 'إضافة التحول للمعرض'}
+            </span>
           </button>
+          {editingId && (
+            <button
+              type="button"
+              onClick={cancelEdit}
+              disabled={submitting}
+              className="inline-flex items-center gap-2 rounded-xl border border-[#39D5F5]/30 px-5 py-2.5 text-sm font-bold text-[#A8B8C8] hover:border-[#39D5F5]/60 hover:text-[#F4F8FC] disabled:opacity-60 cursor-pointer"
+            >
+              <X className="h-4 w-4" />
+              إلغاء
+            </button>
+          )}
         </div>
       </form>
 
@@ -571,7 +658,7 @@ export function AdminTransformationsPanel({
                   {item.mainGoal} · {item.durationLabel}
                 </p>
               </div>
-              <div className="flex items-center justify-between border-t border-[#39D5F5]/15 pt-2">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#39D5F5]/15 pt-2">
                 <button
                   type="button"
                   onClick={() => handleTogglePublish(item)}
@@ -579,14 +666,24 @@ export function AdminTransformationsPanel({
                 >
                   {item.isPublished ? 'منشور (إخفاء)' : 'مخفي (نشر)'}
                 </button>
-                <button
-                  type="button"
-                  aria-label={`حذف تحول ${item.clientName}`}
-                  onClick={() => handleDelete(item.id)}
-                  className="text-rose-300 hover:text-rose-200 cursor-pointer"
-                >
-                  <Trash2 className="h-4 w-4" />
-                </button>
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => startEditing(item)}
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#8CEBFF] hover:text-[#F4F8FC] cursor-pointer"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    تعديل
+                  </button>
+                  <button
+                    type="button"
+                    aria-label={`حذف تحول ${item.clientName}`}
+                    onClick={() => handleDelete(item.id)}
+                    className="text-rose-300 hover:text-rose-200 cursor-pointer"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                </div>
               </div>
             </div>
           ))}

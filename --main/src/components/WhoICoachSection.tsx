@@ -50,16 +50,16 @@ export function WhoICoachSection() {
   const reducedMotion = useReducedMotion();
 
   return (
-    <section id="who-i-coach" className="border-b border-[#39D5F5]/15 bg-[#061B32] py-16 sm:py-24">
+    <section id="who-i-coach" className="border-b border-[#64BFEC]/15 bg-[#0E1C36] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="font-athletic text-sm font-bold tracking-widest text-[#39D5F5]">
+          <p className="font-athletic text-sm font-bold tracking-widest text-[#64BFEC]">
             WHO I COACH
           </p>
-          <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#F4F8FC] sm:text-4xl">
+          <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#D9F2FF] sm:text-4xl">
             لمن صُمم هذا التدريب؟
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#A8B8C8]">
+          <p className="mt-3 text-base leading-relaxed text-[#A6C8DE]">
             أياً كان مستواك الحالي أو هدفك، تُبنى خطتك التدريبية والغذائية بما يتوافق مع جسمك ونمط
             حياتك.
           </p>
@@ -75,16 +75,16 @@ export function WhoICoachSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.3, delay: idx * 0.04 }}
-                className="group rounded-2xl border border-[#39D5F5]/20 bg-[#092642]/75 p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#39D5F5]/60 hover:bg-[#092642]"
+                className="glass-card group rounded-2xl border border-[#64BFEC]/20 p-6 transition-all duration-200 hover:-translate-y-1 hover:border-[#64BFEC]/60"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#39D5F5]/25 bg-[#061B32] text-[#39D5F5] transition-colors group-hover:bg-[#39D5F5] group-hover:text-[#061B32]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#64BFEC]/30 bg-[#64BFEC]/[0.06] text-[#64BFEC] shadow-[inset_0_0_12px_rgba(100,191,236,0.08)] backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:border-[#64BFEC]/65 group-hover:bg-[#64BFEC]/[0.12] group-hover:text-[#D9F2FF] group-hover:shadow-[0_0_20px_rgba(100,191,236,0.2)] motion-reduce:transition-none motion-reduce:transform-none">
                   <Icon className="h-6 w-6" />
                 </div>
-                <p className="font-athletic mt-5 text-sm font-bold tracking-wider text-[#8CEBFF]" dir="ltr">
+                <p className="font-athletic mt-5 text-sm font-bold tracking-wider text-[#D9F2FF]" dir="ltr">
                   {item.titleEn}
                 </p>
-                <h3 className="mt-1 text-xl font-bold text-[#F4F8FC]">{item.titleAr}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#A8B8C8]">{item.description}</p>
+                <h3 className="mt-1 text-xl font-bold text-[#D9F2FF]">{item.titleAr}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#A6C8DE]">{item.description}</p>
               </motion.article>
             );
           })}

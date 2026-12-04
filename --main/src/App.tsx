@@ -96,9 +96,9 @@ export default function App() {
 
   if (loading && !data) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#061B32] text-[#A8B8C8]">
+      <div className="flex min-h-screen items-center justify-center bg-[#0E1C36] text-[#A6C8DE]">
         <div className="text-center">
-          <p className="font-athletic text-2xl font-bold tracking-widest text-[#39D5F5]">
+          <p className="font-athletic text-2xl font-bold tracking-widest text-[#64BFEC]">
             LOADING PLATFORM
           </p>
           <p className="mt-2 text-sm">جاري تجهيز المنصة التدريبية...</p>
@@ -109,16 +109,16 @@ export default function App() {
 
   if (loadError || !data) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#061B32] px-4 text-center">
-        <div className="max-w-md rounded-2xl border border-[#39D5F5]/30 bg-[#092642] p-8">
-          <p className="text-base font-bold text-[#F4F8FC]">{loadError || 'حدث خطأ غير متوقع'}</p>
+      <div className="flex min-h-screen items-center justify-center bg-[#0E1C36] px-4 text-center">
+        <div className="max-w-md rounded-2xl border border-[#64BFEC]/30 bg-[#142846] p-8">
+          <p className="text-base font-bold text-[#D9F2FF]">{loadError || 'حدث خطأ غير متوقع'}</p>
           <button
             type="button"
             onClick={() => {
               setLoading(true);
               fetchPublicData();
             }}
-            className="mt-4 rounded-xl bg-[#39D5F5] px-5 py-2.5 text-sm font-bold text-[#061B32] cursor-pointer"
+            className="mt-4 rounded-xl bg-[#64BFEC] px-5 py-2.5 text-sm font-bold text-[#0E1C36] cursor-pointer"
           >
             إعادة المحاولة
           </button>

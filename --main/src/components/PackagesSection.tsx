@@ -29,23 +29,23 @@ export function PackagesSection({
   return (
     <section
       id="packages"
-      className="relative overflow-hidden border-b border-[#39D5F5]/15 bg-[#061B32] py-16 sm:py-24"
+      className="relative overflow-hidden border-b border-[#64BFEC]/15 bg-[#0E1C36] py-16 sm:py-24"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/2 left-1/2 h-[440px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#39D5F5]/10 blur-3xl"
+        className="pointer-events-none absolute top-1/2 left-1/2 h-[440px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#64BFEC]/10 blur-3xl"
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
           <div
-            className="font-athletic inline-flex flex-wrap items-center justify-center gap-2 text-lg font-bold tracking-widest text-[#F4F8FC] sm:text-2xl"
+            className="font-athletic inline-flex flex-wrap items-center justify-center gap-2 text-lg font-bold tracking-widest text-[#D9F2FF] sm:text-2xl"
             dir="ltr"
           >
             {taglineParts.map((part, idx) => (
               <span key={part + idx} className="inline-flex items-center gap-2">
                 {idx > 0 && (
-                  <span aria-hidden="true" className="text-[#39D5F5]">
+                  <span aria-hidden="true" className="text-[#64BFEC]">
                     •
                   </span>
                 )}
@@ -53,10 +53,10 @@ export function PackagesSection({
               </span>
             ))}
           </div>
-          <h2 className="mt-3 text-balance text-2xl font-extrabold text-[#F4F8FC] sm:text-4xl">
+          <h2 className="mt-3 text-balance text-2xl font-extrabold text-[#D9F2FF] sm:text-4xl">
             باقات الأونلاين كوتشينج
           </h2>
-          <p className="mx-auto mt-2 max-w-2xl text-sm text-[#A8B8C8] sm:text-base">
+          <p className="mx-auto mt-2 max-w-2xl text-sm text-[#A6C8DE] sm:text-base">
             اختر الباقة التي تناسب مدة التزامك ومستوى المتابعة المطلوب، وابدأ خطتك المخصصة مباشرة.
           </p>
         </div>
@@ -89,13 +89,13 @@ export function PackagesSection({
                     <div className="flex items-baseline justify-between gap-3">
                       <h3
                         className={`font-athletic text-4xl font-extrabold tracking-wide sm:text-5xl ${
-                          isPro ? 'text-[#061B32]' : 'text-[#F4F8FC]'
+                          isPro ? 'text-[#0E1C36]' : 'text-[#D9F2FF]'
                         }`}
                       >
                         {pkg.name}
                       </h3>
                       {isPro && (
-                        <span className="font-athletic text-xs font-bold tracking-widest text-[#061B32]/80">
+                        <span className="font-athletic text-xs font-bold tracking-widest text-[#0E1C36]/80">
                           MOST POPULAR
                         </span>
                       )}
@@ -103,7 +103,7 @@ export function PackagesSection({
 
                     <p
                       className={`font-athletic mt-1 text-xl font-bold tracking-wider tabular-nums ${
-                        isPro ? 'text-[#061B32]/90' : 'text-[#8CEBFF]'
+                        isPro ? 'text-[#0E1C36]/90' : 'text-[#D9F2FF]'
                       }`}
                     >
                       {pkg.durationLabel}
@@ -112,14 +112,14 @@ export function PackagesSection({
                     <div className="mt-2 flex items-baseline gap-1.5">
                       <span
                         className={`font-athletic text-4xl font-extrabold tabular-nums sm:text-5xl ${
-                          isPro ? 'text-[#061B32]' : 'text-[#39D5F5]'
+                          isPro ? 'text-[#0E1C36]' : 'text-[#64BFEC]'
                         }`}
                       >
                         {pkg.priceEgp}
                       </span>
                       <span
                         className={`font-athletic text-xl font-bold ${
-                          isPro ? 'text-[#061B32]' : 'text-[#8CEBFF]'
+                          isPro ? 'text-[#0E1C36]' : 'text-[#D9F2FF]'
                         }`}
                       >
                         EGP
@@ -130,7 +130,7 @@ export function PackagesSection({
                   <p
                     dir="rtl"
                     className={`mt-3 text-right text-xs leading-relaxed ${
-                      isPro ? 'font-semibold text-[#061B32]/85' : 'text-[#A8B8C8]'
+                      isPro ? 'font-semibold text-[#0E1C36]/85' : 'text-[#A6C8DE]'
                     }`}
                   >
                     {pkg.taglineAr}
@@ -139,7 +139,7 @@ export function PackagesSection({
                   {/* Hairline Divider matching reference */}
                   <div
                     className={`my-5 h-px w-full ${
-                      isPro ? 'bg-[#061B32]/25' : 'bg-[#39D5F5]/25'
+                      isPro ? 'bg-[#0E1C36]/25' : 'bg-[#64BFEC]/25'
                     }`}
                   />
 
@@ -149,12 +149,12 @@ export function PackagesSection({
                       <li key={fIdx} className="flex items-start gap-2.5 text-left">
                         <Check
                           className={`mt-0.5 h-5 w-5 shrink-0 stroke-[2.5] ${
-                            isPro ? 'text-[#061B32]' : 'text-[#39D5F5]'
+                            isPro ? 'text-[#0E1C36]' : 'text-[#64BFEC]'
                           }`}
                         />
                         <span
                           className={`font-semibold leading-snug ${
-                            isPro ? 'text-[#061B32]' : 'text-[#F4F8FC]'
+                            isPro ? 'text-[#0E1C36]' : 'text-[#D9F2FF]'
                           }`}
                         >
                           {feat}
@@ -188,13 +188,13 @@ export function PackagesSection({
                       isPro
                         ? `flex min-h-[44px] w-full items-center justify-center rounded-xl border px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                             isSelectedInForm
-                              ? 'border-[#061B32] bg-[#061B32]/15 text-[#061B32]'
-                              : 'border-[#061B32]/35 text-[#061B32] hover:bg-[#061B32]/10'
+                              ? 'border-[#0E1C36] bg-[#0E1C36]/15 text-[#0E1C36]'
+                              : 'border-[#0E1C36]/35 text-[#0E1C36] hover:bg-[#0E1C36]/10'
                           }`
                         : `flex min-h-[44px] w-full items-center justify-center rounded-xl border px-4 py-2.5 text-xs font-bold whitespace-nowrap transition-colors cursor-pointer ${
                             isSelectedInForm
-                              ? 'border-[#39D5F5] bg-[#39D5F5]/15 text-[#8CEBFF]'
-                              : 'border-[#39D5F5]/30 text-[#A8B8C8] hover:border-[#39D5F5] hover:text-[#F4F8FC]'
+                              ? 'border-[#64BFEC] bg-[#64BFEC]/15 text-[#D9F2FF]'
+                              : 'border-[#64BFEC]/30 text-[#A6C8DE] hover:border-[#64BFEC] hover:text-[#D9F2FF]'
                           }`
                     }
                   >

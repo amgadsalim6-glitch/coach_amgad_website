@@ -6,6 +6,7 @@ import {
   Sliders,
   UserCheck,
 } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 
 const REASONS = [
   {
@@ -53,17 +54,19 @@ const REASONS = [
 ];
 
 export function WhyChooseSection() {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <section id="why-choose" className="border-b border-[#39D5F5]/15 bg-[#061B32] py-16 sm:py-24">
+    <section id="why-choose" className="border-b border-[#64BFEC]/15 bg-[#0E1C36] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="font-athletic text-sm font-bold tracking-widest text-[#39D5F5]">
+          <p className="font-athletic text-sm font-bold tracking-widest text-[#64BFEC]">
             WHY CHOOSE MY COACHING
           </p>
-          <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#F4F8FC] sm:text-4xl">
+          <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#D9F2FF] sm:text-4xl">
             لماذا تختار التدريب معي؟
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#A8B8C8]">
+          <p className="mt-3 text-base leading-relaxed text-[#A6C8DE]">
             الفرق بين المحاولات العشوائية والنتائج المستدامة هو النظام، المتابعة، والتصحيح
             المستمر.
           </p>
@@ -73,21 +76,25 @@ export function WhyChooseSection() {
           {REASONS.map((reason) => {
             const Icon = reason.icon;
             return (
-              <article
+              <motion.article
                 key={reason.titleEn}
-                className="rounded-2xl border border-[#39D5F5]/20 bg-[#092642]/70 p-6 transition-colors hover:border-[#39D5F5]/55"
+                initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.32 }}
+                className="glass-card group rounded-2xl border border-[#64BFEC]/20 p-6 transition-colors hover:border-[#64BFEC]/55"
               >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#39D5F5]/25 bg-[#061B32] text-[#39D5F5]">
-                  <Icon className="h-5 w-5" />
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#64BFEC]/30 bg-[#64BFEC]/[0.06] text-[#64BFEC] shadow-[inset_0_0_12px_rgba(100,191,236,0.08)] backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:border-[#64BFEC]/65 group-hover:bg-[#64BFEC]/[0.12] group-hover:text-[#D9F2FF] group-hover:shadow-[0_0_20px_rgba(100,191,236,0.2)] motion-reduce:transition-none motion-reduce:transform-none">
+                  <Icon className="h-6 w-6" />
                 </div>
-                <p className="font-athletic mt-4 text-sm font-bold tracking-wider text-[#8CEBFF]" dir="ltr">
+                <p className="font-athletic mt-4 text-sm font-bold tracking-wider text-[#D9F2FF]" dir="ltr">
                   {reason.titleEn}
                 </p>
-                <h3 className="mt-1 text-lg font-bold text-[#F4F8FC]">{reason.titleAr}</h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#A8B8C8]">
+                <h3 className="mt-1 text-lg font-bold text-[#D9F2FF]">{reason.titleAr}</h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-[#A6C8DE]">
                   {reason.description}
                 </p>
-              </article>
+              </motion.article>
             );
           })}
         </div>

@@ -121,35 +121,35 @@ export function PackageQuizSection({
     : null;
 
   return (
-    <section id="quiz" className="border-b border-[#39D5F5]/15 bg-[#061B32] py-16 sm:py-24">
+    <section id="quiz" className="border-b border-[#64BFEC]/15 bg-[#0E1C36] py-16 sm:py-24">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">
-          <p className="font-athletic text-sm font-bold tracking-widest text-[#39D5F5]" dir="ltr">
+          <p className="font-athletic text-sm font-bold tracking-widest text-[#64BFEC]" dir="ltr">
             FIND YOUR PERFECT COACHING PLAN
           </p>
-          <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#F4F8FC] sm:text-4xl">
+          <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#D9F2FF] sm:text-4xl">
             اكتشف الباقة الأنسب لهدفك
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#A8B8C8] sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#A6C8DE] sm:text-base">
             أجب على 5 أسئلة سريعة للحصول على اقتراح مبدئي للباقة التي تناسب احتياجك.
           </p>
         </div>
 
-        <div className="mt-10 rounded-2xl border border-[#39D5F5]/30 bg-[#092642]/85 p-6 sm:p-10">
+        <div className="mt-10 rounded-2xl border border-[#64BFEC]/30 bg-[#142846]/85 p-6 sm:p-10">
           {!completed ? (
             <div>
               {/* Progress Bar */}
-              <div className="flex items-center justify-between text-xs font-semibold text-[#A8B8C8]">
+              <div className="flex items-center justify-between text-xs font-semibold text-[#A6C8DE]">
                 <span className="tabular-nums">
                   السؤال {step + 1} من {QUESTIONS.length}
                 </span>
-                <span className="tabular-nums text-[#39D5F5]">
+                <span className="tabular-nums text-[#64BFEC]">
                   {Math.round(((step + 1) / QUESTIONS.length) * 100)}%
                 </span>
               </div>
-              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#061B32]">
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#0E1C36]">
                 <div
-                  className="h-full bg-[#39D5F5] transition-all duration-200"
+                  className="h-full bg-[#64BFEC] transition-all duration-200"
                   style={{ width: `${((step + 1) / QUESTIONS.length) * 100}%` }}
                 />
               </div>
@@ -163,7 +163,7 @@ export function PackageQuizSection({
                   transition={{ duration: 0.2 }}
                   className="mt-7"
                 >
-                  <h3 className="text-xl font-bold text-[#F4F8FC] sm:text-2xl">
+                  <h3 className="text-xl font-bold text-[#D9F2FF] sm:text-2xl">
                     {currentQuestion.titleAr}
                   </h3>
 
@@ -177,12 +177,12 @@ export function PackageQuizSection({
                           onClick={() => handleOptionSelect(opt.value)}
                           className={`flex min-h-[76px] flex-col items-start justify-center rounded-xl border p-4 text-right transition-all cursor-pointer ${
                             isSelected
-                              ? 'border-[#39D5F5] bg-[#39D5F5]/15 text-[#F4F8FC]'
-                              : 'border-[#39D5F5]/20 bg-[#061B32]/75 text-[#F4F8FC] hover:border-[#39D5F5]/60 hover:bg-[#061B32]'
+                              ? 'border-[#64BFEC] bg-[#64BFEC]/15 text-[#D9F2FF]'
+                              : 'border-[#64BFEC]/20 bg-[#0E1C36]/75 text-[#D9F2FF] hover:border-[#64BFEC]/60 hover:bg-[#0E1C36]'
                           }`}
                         >
                           <span className="text-sm font-bold sm:text-base">{opt.labelAr}</span>
-                          <span className="mt-1 text-xs text-[#A8B8C8]">{opt.hintAr}</span>
+                          <span className="mt-1 text-xs text-[#A6C8DE]">{opt.hintAr}</span>
                         </button>
                       );
                     })}
@@ -195,7 +195,7 @@ export function PackageQuizSection({
                   <button
                     type="button"
                     onClick={() => setStep((s) => Math.max(0, s - 1))}
-                    className="text-sm font-semibold text-[#A8B8C8] hover:text-[#F4F8FC] cursor-pointer"
+                    className="text-sm font-semibold text-[#A6C8DE] hover:text-[#D9F2FF] cursor-pointer"
                   >
                     الرجوع للسؤال السابق
                   </button>
@@ -211,24 +211,24 @@ export function PackageQuizSection({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25 }}
               >
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#39D5F5]/20 pb-5">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#64BFEC]/20 pb-5">
                   <div>
-                    <p className="text-xs font-bold text-[#8CEBFF]">
+                    <p className="text-xs font-bold text-[#D9F2FF]">
                       {recommendation.confidenceLabel}
                     </p>
-                    <h3 className="mt-1 text-2xl font-extrabold text-[#F4F8FC] sm:text-3xl">
+                    <h3 className="mt-1 text-2xl font-extrabold text-[#D9F2FF] sm:text-3xl">
                       الباقة المقترحة:{' '}
-                      <span className="font-athletic text-[#39D5F5]" dir="ltr">
+                      <span className="font-athletic text-[#64BFEC]" dir="ltr">
                         {recommendedPkg.name}
                       </span>
                     </h3>
                   </div>
 
                   <div className="text-left" dir="ltr">
-                    <p className="font-athletic text-sm font-bold text-[#8CEBFF] tabular-nums">
+                    <p className="font-athletic text-sm font-bold text-[#D9F2FF] tabular-nums">
                       {recommendedPkg.durationLabel}
                     </p>
-                    <p className="font-athletic text-3xl font-extrabold text-[#39D5F5] tabular-nums">
+                    <p className="font-athletic text-3xl font-extrabold text-[#64BFEC] tabular-nums">
                       {recommendedPkg.priceEgp} EGP
                     </p>
                   </div>
@@ -236,11 +236,11 @@ export function PackageQuizSection({
 
                 <div className="mt-6 grid gap-6 md:grid-cols-2">
                   <div>
-                    <h4 className="text-sm font-bold text-[#F4F8FC]">لماذا قد تناسبك هذه الباقة؟</h4>
-                    <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#A8B8C8]">
+                    <h4 className="text-sm font-bold text-[#D9F2FF]">لماذا قد تناسبك هذه الباقة؟</h4>
+                    <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-[#A6C8DE]">
                       {recommendation.reasonsAr.map((r, i) => (
                         <li key={i} className="flex items-start gap-2">
-                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#39D5F5]" />
+                          <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#64BFEC]" />
                           <span>{r}</span>
                         </li>
                       ))}
@@ -248,11 +248,11 @@ export function PackageQuizSection({
                   </div>
 
                   <div>
-                    <h4 className="text-sm font-bold text-[#F4F8FC]">المميزات المشمولة:</h4>
-                    <ul className="mt-3 space-y-2 text-sm text-[#F4F8FC]" dir="ltr">
+                    <h4 className="text-sm font-bold text-[#D9F2FF]">المميزات المشمولة:</h4>
+                    <ul className="mt-3 space-y-2 text-sm text-[#D9F2FF]" dir="ltr">
                       {recommendedPkg.features.map((feat, i) => (
                         <li key={i} className="flex items-center gap-2">
-                          <Check className="h-4 w-4 shrink-0 text-[#39D5F5]" />
+                          <Check className="h-4 w-4 shrink-0 text-[#64BFEC]" />
                           <span>{feat}</span>
                         </li>
                       ))}
@@ -260,8 +260,8 @@ export function PackageQuizSection({
                   </div>
                 </div>
 
-                <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[#39D5F5]/20 bg-[#061B32]/80 p-4 text-xs leading-relaxed text-[#A8B8C8]">
-                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#8CEBFF]" />
+                <div className="mt-6 flex items-start gap-2.5 rounded-xl border border-[#64BFEC]/20 bg-[#0E1C36]/80 p-4 text-xs leading-relaxed text-[#A6C8DE]">
+                  <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#D9F2FF]" />
                   <span>{recommendation.disclaimerAr}</span>
                 </div>
 
@@ -274,7 +274,7 @@ export function PackageQuizSection({
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => onTrackWhatsAppClick(recommendedPkg.code)}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#39D5F5] px-6 py-3 text-sm font-bold text-[#061B32] whitespace-nowrap transition-colors hover:bg-[#8CEBFF] cyan-glow-cta"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl bg-[#64BFEC] px-6 py-3 text-sm font-bold text-[#0E1C36] whitespace-nowrap transition-colors hover:bg-[#D9F2FF] cyan-glow-cta"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>اشترك في {recommendedPkg.name} عبر واتساب</span>
@@ -283,7 +283,7 @@ export function PackageQuizSection({
                   <button
                     type="button"
                     onClick={() => onSelectRecommendedForForm(recommendedPkg.code)}
-                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#39D5F5]/40 bg-[#061B32] px-5 py-3 text-sm font-semibold text-[#F4F8FC] whitespace-nowrap hover:border-[#39D5F5] cursor-pointer"
+                    className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-[#64BFEC]/40 bg-[#0E1C36] px-5 py-3 text-sm font-semibold text-[#D9F2FF] whitespace-nowrap hover:border-[#64BFEC] cursor-pointer"
                   >
                     <span>تأكيد الباقة في نموذج التسجيل</span>
                     <ArrowLeft className="h-4 w-4" />
@@ -292,7 +292,7 @@ export function PackageQuizSection({
                   <button
                     type="button"
                     onClick={onExplorePackages}
-                    className="inline-flex min-h-[44px] items-center justify-center px-4 py-2 text-sm font-semibold text-[#8CEBFF] hover:underline cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center justify-center px-4 py-2 text-sm font-semibold text-[#D9F2FF] hover:underline cursor-pointer"
                   >
                     مقارنة جميع الباقات
                   </button>
@@ -300,7 +300,7 @@ export function PackageQuizSection({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[#A8B8C8] hover:text-[#F4F8FC] cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-[#A6C8DE] hover:text-[#D9F2FF] cursor-pointer"
                   >
                     <RotateCcw className="h-3.5 w-3.5" />
                     <span>إعادة الاختبار</span>

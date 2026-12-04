@@ -28,7 +28,7 @@ export function FloatingWhatsApp({
       rel="noopener noreferrer"
       aria-label={`تواصل عبر واتساب بخصوص باقة ${selectedPackage}`}
       onClick={() => onTrackWhatsAppClick(selectedPackage)}
-      className="fixed bottom-5 end-5 z-30 inline-flex h-12 items-center gap-2 rounded-full border border-[#8CEBFF]/50 bg-[#39D5F5] px-4 text-sm font-bold text-[#061B32] shadow-xl transition-transform hover:scale-105 hover:bg-[#8CEBFF] cyan-glow-cta"
+      className="fixed bottom-5 end-5 z-30 inline-flex h-12 items-center gap-2 rounded-full border border-[#D9F2FF]/50 bg-[#64BFEC] px-4 text-sm font-bold text-[#0E1C36] shadow-xl transition-transform hover:scale-105 hover:bg-[#D9F2FF] cyan-glow-cta"
     >
       <MessageCircle className="h-5 w-5 shrink-0" />
       <span className="hidden sm:inline whitespace-nowrap">واتساب ({selectedPackage})</span>

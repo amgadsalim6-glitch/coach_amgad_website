@@ -141,39 +141,39 @@ export function LeadFormSection({
   );
 
   return (
-    <section id="contact" className="border-b border-[#39D5F5]/15 bg-[#061B32] py-16 sm:py-24">
+    <section id="contact" className="border-b border-[#64BFEC]/15 bg-[#0E1C36] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-10 lg:grid-cols-12">
           {/* WhatsApp Contact & Info Side */}
           <div className="lg:col-span-5">
-            <p className="font-athletic text-sm font-bold tracking-widest text-[#39D5F5]" dir="ltr">
+            <p className="font-athletic text-sm font-bold tracking-widest text-[#64BFEC]" dir="ltr">
               START YOUR COACHING
             </p>
-            <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#F4F8FC] sm:text-4xl">
+            <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#D9F2FF] sm:text-4xl">
               سجّل طلب الاشتراك أو تواصل عبر واتساب
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[#A8B8C8]">
+            <p className="mt-3 text-base leading-relaxed text-[#A6C8DE]">
               املأ بياناتك الأساسية لاختيار الباقة المناسبة، وسنتواصل معك عبر الواتساب لمراجعة
               التفاصيل وتأكيد خطوات البدء.
             </p>
 
             {/* WhatsApp Dedicated Contact Card */}
-            <div className="mt-8 rounded-2xl border border-[#39D5F5]/30 bg-[#092642]/85 p-6">
+            <div className="mt-8 rounded-2xl border border-[#64BFEC]/30 bg-[#142846]/85 p-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#39D5F5]/15 text-[#39D5F5]">
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#64BFEC]/15 text-[#64BFEC]">
                   <MessageCircle className="h-6 w-6" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-bold text-[#F4F8FC]">التواصل المباشر عبر واتساب</h3>
-                  <p className="text-xs text-[#A8B8C8]">
+                  <h3 className="text-lg font-bold text-[#D9F2FF]">التواصل المباشر عبر واتساب</h3>
+                  <p className="text-xs text-[#A6C8DE]">
                     رسالة جاهزة تلقائياً حسب الباقة التي تختارها
                   </p>
                 </div>
               </div>
 
-              <div className="mt-5 rounded-xl border border-[#39D5F5]/20 bg-[#061B32] p-4">
-                <p className="text-xs text-[#A8B8C8]">الباقة المحددة حالياً</p>
-                <p className="font-athletic mt-1 text-xl font-bold text-[#39D5F5]" dir="ltr">
+              <div className="mt-5 rounded-xl border border-[#64BFEC]/20 bg-[#0E1C36] p-4">
+                <p className="text-xs text-[#A6C8DE]">الباقة المحددة حالياً</p>
+                <p className="font-athletic mt-1 text-xl font-bold text-[#64BFEC]" dir="ltr">
                   {activePkgObj
                     ? `${activePkgObj.name} — ${activePkgObj.durationLabel} — ${activePkgObj.priceEgp} EGP`
                     : form.selectedPackage}
@@ -185,13 +185,13 @@ export function LeadFormSection({
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => onTrackWhatsAppClick(form.selectedPackage)}
-                className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#39D5F5] px-5 py-3 text-sm font-bold text-[#061B32] transition-colors hover:bg-[#8CEBFF] cyan-glow-cta"
+                className="mt-5 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#64BFEC] px-5 py-3 text-sm font-bold text-[#0E1C36] transition-colors hover:bg-[#D9F2FF] cyan-glow-cta"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>مراسلة المدرب على واتساب ({form.selectedPackage})</span>
               </a>
 
-              <p className="mt-3 text-xs leading-relaxed text-[#A8B8C8]">
+              <p className="mt-3 text-xs leading-relaxed text-[#A6C8DE]">
                 ملاحظة: فتح محادثة واتساب لا يعني تأكيد الاشتراك أو الدفع تلقائياً؛ يتم تأكيد
                 الاشتراك معك بعد مراجعة بياناتك.
               </p>
@@ -200,18 +200,18 @@ export function LeadFormSection({
 
           {/* Lead Capture Form Side */}
           <div className="lg:col-span-7">
-            <div className="rounded-2xl border border-[#39D5F5]/25 bg-[#092642]/80 p-6 sm:p-8">
+            <div className="rounded-2xl border border-[#64BFEC]/25 bg-[#142846]/80 p-6 sm:p-8">
               {submittedResult ? (
                 <div data-testid="lead-success-box" className="py-6 text-center">
-                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#39D5F5]/15 text-[#39D5F5]">
+                  <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#64BFEC]/15 text-[#64BFEC]">
                     <CheckCircle2 className="h-9 w-9" />
                   </div>
-                  <h3 className="mt-4 text-2xl font-extrabold text-[#F4F8FC]">
+                  <h3 className="mt-4 text-2xl font-extrabold text-[#D9F2FF]">
                     تم استلام طلبك بنجاح!
                   </h3>
-                  <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#A8B8C8]">
+                  <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[#A6C8DE]">
                     شكراً لك {submittedResult.lead.fullName}. تم حفظ بياناتك للباقة{' '}
-                    <span className="font-athletic font-bold text-[#39D5F5]">
+                    <span className="font-athletic font-bold text-[#64BFEC]">
                       {submittedResult.lead.selectedPackage}
                     </span>
                     . يمكنك الآن متابعة المحادثة عبر واتساب لإتمام خطوات التقييم والبدء.
@@ -223,7 +223,7 @@ export function LeadFormSection({
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => onTrackWhatsAppClick(submittedResult.lead.selectedPackage)}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#39D5F5] px-6 py-3 text-sm font-bold text-[#061B32] hover:bg-[#8CEBFF] cyan-glow-cta"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#64BFEC] px-6 py-3 text-sm font-bold text-[#0E1C36] hover:bg-[#D9F2FF] cyan-glow-cta"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>متابعة الطلب عبر واتساب</span>
@@ -243,7 +243,7 @@ export function LeadFormSection({
                           notes: '',
                         }));
                       }}
-                      className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#39D5F5]/30 px-5 py-3 text-sm font-semibold text-[#F4F8FC] hover:border-[#39D5F5] cursor-pointer"
+                      className="inline-flex min-h-[48px] items-center justify-center rounded-xl border border-[#64BFEC]/30 px-5 py-3 text-sm font-semibold text-[#D9F2FF] hover:border-[#64BFEC] cursor-pointer"
                     >
                       إرسال طلب آخر
                     </button>
@@ -253,7 +253,7 @@ export function LeadFormSection({
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div className="grid gap-5 sm:grid-cols-2">
                     <div className="sm:col-span-2">
-                      <label htmlFor="lead-fullname" className="block text-sm font-semibold text-[#F4F8FC]">
+                      <label htmlFor="lead-fullname" className="block text-sm font-semibold text-[#D9F2FF]">
                         الاسم الكامل *
                       </label>
                       <input
@@ -263,12 +263,12 @@ export function LeadFormSection({
                         value={form.fullName}
                         onChange={(e) => setForm({ ...form, fullName: e.target.value })}
                         placeholder="أدخل اسمك الكامل"
-                        className="mt-1.5 w-full rounded-xl border border-[#39D5F5]/25 bg-[#061B32] px-4 py-3 text-sm text-[#F4F8FC] placeholder:text-[#A8B8C8]/50 focus:border-[#39D5F5] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#64BFEC]/25 bg-[#0E1C36] px-4 py-3 text-sm text-[#D9F2FF] placeholder:text-[#A6C8DE]/50 focus:border-[#64BFEC] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="lead-age" className="block text-sm font-semibold text-[#F4F8FC]">
+                      <label htmlFor="lead-age" className="block text-sm font-semibold text-[#D9F2FF]">
                         العمر *
                       </label>
                       <input
@@ -280,19 +280,19 @@ export function LeadFormSection({
                         value={form.age}
                         onChange={(e) => setForm({ ...form, age: e.target.value })}
                         placeholder="مثال: 26"
-                        className="mt-1.5 w-full rounded-xl border border-[#39D5F5]/25 bg-[#061B32] px-4 py-3 text-sm text-[#F4F8FC] tabular-nums placeholder:text-[#A8B8C8]/50 focus:border-[#39D5F5] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#64BFEC]/25 bg-[#0E1C36] px-4 py-3 text-sm text-[#D9F2FF] tabular-nums placeholder:text-[#A6C8DE]/50 focus:border-[#64BFEC] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="lead-gender" className="block text-sm font-semibold text-[#F4F8FC]">
+                      <label htmlFor="lead-gender" className="block text-sm font-semibold text-[#D9F2FF]">
                         النوع (اختياري)
                       </label>
                       <select
                         id="lead-gender"
                         value={form.gender}
                         onChange={(e) => setForm({ ...form, gender: e.target.value })}
-                        className="mt-1.5 w-full rounded-xl border border-[#39D5F5]/25 bg-[#061B32] px-4 py-3 text-sm text-[#F4F8FC] focus:border-[#39D5F5] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#64BFEC]/25 bg-[#0E1C36] px-4 py-3 text-sm text-[#D9F2FF] focus:border-[#64BFEC] focus:outline-none"
                       >
                         <option value="">غير محدد</option>
                         <option value="ذكر">ذكر</option>
@@ -301,7 +301,7 @@ export function LeadFormSection({
                     </div>
 
                     <div>
-                      <label htmlFor="lead-weight" className="block text-sm font-semibold text-[#F4F8FC]">
+                      <label htmlFor="lead-weight" className="block text-sm font-semibold text-[#D9F2FF]">
                         الوزن الحالي (كجم) *
                       </label>
                       <input
@@ -314,12 +314,12 @@ export function LeadFormSection({
                         value={form.currentWeightKg}
                         onChange={(e) => setForm({ ...form, currentWeightKg: e.target.value })}
                         placeholder="مثال: 82"
-                        className="mt-1.5 w-full rounded-xl border border-[#39D5F5]/25 bg-[#061B32] px-4 py-3 text-sm text-[#F4F8FC] tabular-nums placeholder:text-[#A8B8C8]/50 focus:border-[#39D5F5] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#64BFEC]/25 bg-[#0E1C36] px-4 py-3 text-sm text-[#D9F2FF] tabular-nums placeholder:text-[#A6C8DE]/50 focus:border-[#64BFEC] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="lead-height" className="block text-sm font-semibold text-[#F4F8FC]">
+                      <label htmlFor="lead-height" className="block text-sm font-semibold text-[#D9F2FF]">
                         الطول (سم) *
                       </label>
                       <input
@@ -331,19 +331,19 @@ export function LeadFormSection({
                         value={form.heightCm}
                         onChange={(e) => setForm({ ...form, heightCm: e.target.value })}
                         placeholder="مثال: 178"
-                        className="mt-1.5 w-full rounded-xl border border-[#39D5F5]/25 bg-[#061B32] px-4 py-3 text-sm text-[#F4F8FC] tabular-nums placeholder:text-[#A8B8C8]/50 focus:border-[#39D5F5] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#64BFEC]/25 bg-[#0E1C36] px-4 py-3 text-sm text-[#D9F2FF] tabular-nums placeholder:text-[#A6C8DE]/50 focus:border-[#64BFEC] focus:outline-none"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="lead-goal" className="block text-sm font-semibold text-[#F4F8FC]">
+                      <label htmlFor="lead-goal" className="block text-sm font-semibold text-[#D9F2FF]">
                         الهدف الرئيسي *
                       </label>
                       <select
                         id="lead-goal"
                         value={form.mainGoal}
                         onChange={(e) => setForm({ ...form, mainGoal: e.target.value })}
-                        className="mt-1.5 w-full rounded-xl border border-[#39D5F5]/25 bg-[#061B32] px-4 py-3 text-sm text-[#F4F8FC] focus:border-[#39D5F5] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#64BFEC]/25 bg-[#0E1C36] px-4 py-3 text-sm text-[#D9F2FF] focus:border-[#64BFEC] focus:outline-none"
                       >
                         <option value="خسارة الدهون (Fat Loss)">خسارة الدهون (Fat Loss)</option>
                         <option value="الزيادة العضلية (Muscle Gain)">الزيادة العضلية (Muscle Gain)</option>
@@ -357,14 +357,14 @@ export function LeadFormSection({
                     </div>
 
                     <div>
-                      <label htmlFor="lead-exp" className="block text-sm font-semibold text-[#F4F8FC]">
+                      <label htmlFor="lead-exp" className="block text-sm font-semibold text-[#D9F2FF]">
                         الخبرة التدريبية *
                       </label>
                       <select
                         id="lead-exp"
                         value={form.trainingExperience}
                         onChange={(e) => setForm({ ...form, trainingExperience: e.target.value })}
-                        className="mt-1.5 w-full rounded-xl border border-[#39D5F5]/25 bg-[#061B32] px-4 py-3 text-sm text-[#F4F8FC] focus:border-[#39D5F5] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#64BFEC]/25 bg-[#0E1C36] px-4 py-3 text-sm text-[#D9F2FF] focus:border-[#64BFEC] focus:outline-none"
                       >
                         <option value="مبتدئ (أقل من 6 أشهر)">مبتدئ (أقل من 6 أشهر)</option>
                         <option value="متوسط (6 أشهر - سنتان)">متوسط (6 أشهر - سنتان)</option>
@@ -373,7 +373,7 @@ export function LeadFormSection({
                     </div>
 
                     <div>
-                      <label htmlFor="lead-package" className="block text-sm font-semibold text-[#F4F8FC]">
+                      <label htmlFor="lead-package" className="block text-sm font-semibold text-[#D9F2FF]">
                         الباقة المختارة *
                       </label>
                       <select
@@ -384,7 +384,7 @@ export function LeadFormSection({
                           setForm({ ...form, selectedPackage: code });
                           onChangeSelectedPackage(code);
                         }}
-                        className="mt-1.5 w-full rounded-xl border border-[#39D5F5]/25 bg-[#061B32] px-4 py-3 text-sm font-bold text-[#39D5F5] focus:border-[#39D5F5] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#64BFEC]/25 bg-[#0E1C36] px-4 py-3 text-sm font-bold text-[#64BFEC] focus:border-[#64BFEC] focus:outline-none"
                       >
                         {packages.map((p) => (
                           <option key={p.id} value={p.code}>
@@ -395,7 +395,7 @@ export function LeadFormSection({
                     </div>
 
                     <div>
-                      <label htmlFor="lead-whatsapp" className="block text-sm font-semibold text-[#F4F8FC]">
+                      <label htmlFor="lead-whatsapp" className="block text-sm font-semibold text-[#D9F2FF]">
                         رقم الواتساب *
                       </label>
                       <input
@@ -406,12 +406,12 @@ export function LeadFormSection({
                         value={form.whatsappNumber}
                         onChange={(e) => setForm({ ...form, whatsappNumber: e.target.value })}
                         placeholder="010xxxxxxxx"
-                        className="mt-1.5 w-full rounded-xl border border-[#39D5F5]/25 bg-[#061B32] px-4 py-3 text-left text-sm text-[#F4F8FC] tabular-nums placeholder:text-[#A8B8C8]/50 focus:border-[#39D5F5] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#64BFEC]/25 bg-[#0E1C36] px-4 py-3 text-left text-sm text-[#D9F2FF] tabular-nums placeholder:text-[#A6C8DE]/50 focus:border-[#64BFEC] focus:outline-none"
                       />
                     </div>
 
                     <div className="sm:col-span-2">
-                      <label htmlFor="lead-notes" className="block text-sm font-semibold text-[#F4F8FC]">
+                      <label htmlFor="lead-notes" className="block text-sm font-semibold text-[#D9F2FF]">
                         ملاحظات إضافية أو إصابات (اختياري)
                       </label>
                       <textarea
@@ -420,7 +420,7 @@ export function LeadFormSection({
                         value={form.notes}
                         onChange={(e) => setForm({ ...form, notes: e.target.value })}
                         placeholder="اذكر أي تفاصيل حول مكان التمرين، عدد الأيام المتاحة، أو أي إصابات سابقة"
-                        className="mt-1.5 w-full rounded-xl border border-[#39D5F5]/25 bg-[#061B32] px-4 py-3 text-sm text-[#F4F8FC] placeholder:text-[#A8B8C8]/50 focus:border-[#39D5F5] focus:outline-none"
+                        className="mt-1.5 w-full rounded-xl border border-[#64BFEC]/25 bg-[#0E1C36] px-4 py-3 text-sm text-[#D9F2FF] placeholder:text-[#A6C8DE]/50 focus:border-[#64BFEC] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -438,7 +438,7 @@ export function LeadFormSection({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#39D5F5] px-6 py-3.5 text-base font-bold text-[#061B32] transition-all hover:bg-[#8CEBFF] disabled:opacity-60 cyan-glow-cta cursor-pointer"
+                    className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#64BFEC] px-6 py-3.5 text-base font-bold text-[#0E1C36] transition-all hover:bg-[#D9F2FF] disabled:opacity-60 cyan-glow-cta cursor-pointer"
                   >
                     <Send className="h-4 w-4" />
                     <span>{submitting ? 'جاري إرسال الطلب...' : 'إرسال طلب الاشتراك'}</span>

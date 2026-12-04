@@ -1,4 +1,5 @@
 import { ClipboardCheck, LineChart, RefreshCw, SlidersHorizontal } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 
 const STEPS = [
   {
@@ -36,17 +37,19 @@ const STEPS = [
 ];
 
 export function ProcessSection() {
+  const reducedMotion = useReducedMotion();
+
   return (
-    <section id="process" className="border-b border-[#39D5F5]/15 bg-[#061B32] py-16 sm:py-24">
+    <section id="process" className="border-b border-[#64BFEC]/15 bg-[#0E1C36] py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="font-athletic text-sm font-bold tracking-widest text-[#39D5F5]">
+          <p className="font-athletic text-sm font-bold tracking-widest text-[#64BFEC]">
             COACHING PROCESS
           </p>
-          <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#F4F8FC] sm:text-4xl">
+          <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#D9F2FF] sm:text-4xl">
             رحلة التدريب خطوة بخطوة
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#A8B8C8]">
+          <p className="mt-3 text-base leading-relaxed text-[#A6C8DE]">
             منهجية واضحة من اليوم الأول وحتى وصولك لهدفك دون تخمين أو عشوائية.
           </p>
         </div>
@@ -55,32 +58,36 @@ export function ProcessSection() {
           {/* Desktop connector line */}
           <div
             aria-hidden="true"
-            className="hidden lg:block absolute top-11 inset-x-12 h-px bg-gradient-to-l from-[#39D5F5]/10 via-[#39D5F5]/50 to-[#39D5F5]/10"
+            className="hidden lg:block absolute top-11 inset-x-12 h-px bg-gradient-to-l from-[#64BFEC]/10 via-[#64BFEC]/50 to-[#64BFEC]/10"
           />
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step) => {
               const Icon = step.icon;
               return (
-                <article
+                <motion.article
                   key={step.number}
-                  className="relative rounded-2xl border border-[#39D5F5]/20 bg-[#092642]/80 p-6 transition-colors hover:border-[#39D5F5]/50"
+                  initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.32, delay: Number(step.number) * 0.025 }}
+                  className="glass-card group relative rounded-2xl border border-[#64BFEC]/20 p-6 transition-colors hover:border-[#64BFEC]/50"
                 >
                   <div className="flex items-center justify-between">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#39D5F5]/30 bg-[#061B32] text-[#39D5F5]">
-                      <Icon className="h-5 w-5" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-[#64BFEC]/30 bg-[#64BFEC]/[0.06] text-[#64BFEC] shadow-[inset_0_0_12px_rgba(100,191,236,0.08)] backdrop-blur-sm transition-all duration-300 group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:border-[#64BFEC]/65 group-hover:bg-[#64BFEC]/[0.12] group-hover:text-[#D9F2FF] group-hover:shadow-[0_0_20px_rgba(100,191,236,0.2)] motion-reduce:transition-none motion-reduce:transform-none">
+                      <Icon className="h-6 w-6" />
                     </div>
-                    <span className="font-athletic text-3xl font-extrabold text-[#39D5F5]/80 tabular-nums">
+                    <span className="font-athletic text-3xl font-extrabold text-[#64BFEC]/80 tabular-nums">
                       {step.number}
                     </span>
                   </div>
 
-                  <p className="font-athletic mt-5 text-sm font-bold tracking-wider text-[#8CEBFF]" dir="ltr">
+                  <p className="font-athletic mt-5 text-sm font-bold tracking-wider text-[#D9F2FF]" dir="ltr">
                     {step.titleEn}
                   </p>
-                  <h3 className="mt-1 text-lg font-bold text-[#F4F8FC]">{step.titleAr}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#A8B8C8]">{step.description}</p>
-                </article>
+                  <h3 className="mt-1 text-lg font-bold text-[#D9F2FF]">{step.titleAr}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#A6C8DE]">{step.description}</p>
+                </motion.article>
               );
             })}
           </div>

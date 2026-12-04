@@ -1,4 +1,5 @@
 import { MessageSquareQuote, Star } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
 import { useState } from 'react';
 import type { TestimonialItem } from '../types/coaching';
 import { sanitizeSafeUrl } from '../utils/whatsapp';
@@ -9,34 +10,35 @@ interface TestimonialsSectionProps {
 
 export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) {
   const [imgErrors, setImgErrors] = useState<Record<string, boolean>>({});
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
       id="testimonials"
-      className="border-b border-[#39D5F5]/15 bg-[#061B32] py-16 sm:py-24"
+      className="border-b border-[#64BFEC]/15 bg-[#0E1C36] py-16 sm:py-24"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="font-athletic text-sm font-bold tracking-widest text-[#39D5F5]">
+          <p className="font-athletic text-sm font-bold tracking-widest text-[#64BFEC]">
             CLIENT TESTIMONIALS
           </p>
-          <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#F4F8FC] sm:text-4xl">
+          <h2 className="mt-2 text-balance text-2xl font-extrabold text-[#D9F2FF] sm:text-4xl">
             آراء وتجارب المتدربين
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[#A8B8C8]">
+          <p className="mt-3 text-base leading-relaxed text-[#A6C8DE]">
             تجارب حقيقية لمتدربين خاضوا رحلة الالتزام والمتابعة معنا.
           </p>
         </div>
 
         {testimonials.length === 0 ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-[#39D5F5]/30 bg-[#092642]/50 p-10 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#39D5F5]/25 bg-[#061B32] text-[#39D5F5]">
+          <div className="mt-10 rounded-2xl border border-dashed border-[#64BFEC]/30 bg-[#142846]/50 p-10 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-[#64BFEC]/25 bg-[#0E1C36] text-[#64BFEC]">
               <MessageSquareQuote className="h-7 w-7" />
             </div>
-            <h3 className="mt-4 text-lg font-bold text-[#F4F8FC]">
+            <h3 className="mt-4 text-lg font-bold text-[#D9F2FF]">
               آراء المتدربين الحقيقية ستُعرض هنا
             </h3>
-            <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#A8B8C8]">
+            <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[#A6C8DE]">
               لا نعرض أي تقييمات وهمية. يمكنك إضافة تقييمات عملائك الحقيقية وصورهم من لوحة تحكم
               المدرب لتظهر في هذا القسم مباشرة.
             </p>
@@ -47,9 +49,13 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
               const imgUrl = sanitizeSafeUrl(item.clientImageUrl);
               const showImg = Boolean(imgUrl) && !imgErrors[item.id];
               return (
-                <article
+                <motion.article
                   key={item.id}
-                  className="flex flex-col justify-between rounded-2xl border border-[#39D5F5]/20 bg-[#092642]/80 p-6"
+                  initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.32 }}
+                  className="glass-card flex flex-col justify-between rounded-2xl border border-[#64BFEC]/20 p-6"
                 >
                   <div>
                     {item.rating !== null && item.rating >= 1 && (
@@ -60,31 +66,31 @@ export function TestimonialsSection({ testimonials }: TestimonialsSectionProps) 
                         {Array.from({ length: item.rating }).map((_, idx) => (
                           <Star
                             key={idx}
-                            className="h-4 w-4 fill-[#39D5F5] text-[#39D5F5]"
+                            className="h-4 w-4 fill-[#64BFEC] text-[#64BFEC]"
                           />
                         ))}
                       </div>
                     )}
-                    <p className="text-sm leading-relaxed text-[#F4F8FC]">{item.reviewText}</p>
+                    <p className="text-sm leading-relaxed text-[#D9F2FF]">{item.reviewText}</p>
                   </div>
 
-                  <div className="mt-6 flex items-center gap-3 border-t border-[#39D5F5]/15 pt-4">
+                  <div className="mt-6 flex items-center gap-3 border-t border-[#64BFEC]/15 pt-4">
                     {showImg ? (
                       <img
                         src={imgUrl}
                         alt={item.clientName}
                         referrerPolicy="no-referrer"
                         onError={() => setImgErrors((p) => ({ ...p, [item.id]: true }))}
-                        className="h-10 w-10 rounded-full border border-[#39D5F5]/40 object-cover"
+                        className="h-10 w-10 rounded-full border border-[#64BFEC]/40 object-cover"
                       />
                     ) : (
-                      <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#39D5F5]/30 bg-[#061B32] text-sm font-bold text-[#39D5F5]">
+                      <div className="flex h-10 w-10 items-center justify-center rounded-full border border-[#64BFEC]/30 bg-[#0E1C36] text-sm font-bold text-[#64BFEC]">
                         {item.clientName.slice(0, 1)}
                       </div>
                     )}
-                    <span className="text-sm font-bold text-[#F4F8FC]">{item.clientName}</span>
+                    <span className="text-sm font-bold text-[#D9F2FF]">{item.clientName}</span>
                   </div>
-                </article>
+                </motion.article>
               );
             })}
           </div>

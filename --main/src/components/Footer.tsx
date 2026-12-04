@@ -14,30 +14,30 @@ export function Footer({ siteContent }: FooterProps) {
   ].filter((item) => Boolean(item.url));
 
   return (
-    <footer className="bg-[#061B32] py-12 text-sm text-[#A8B8C8]">
+    <footer className="bg-[#0E1C36] py-12 text-sm text-[#A6C8DE]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-start justify-between gap-8 border-b border-[#39D5F5]/15 pb-8 md:flex-row md:items-center">
+        <div className="flex flex-col items-start justify-between gap-8 border-b border-[#64BFEC]/15 pb-8 md:flex-row md:items-center">
           <div>
-            <p className="font-athletic text-2xl font-bold tracking-wider text-[#F4F8FC]">
+            <p className="font-athletic text-2xl font-bold tracking-wider text-[#D9F2FF]">
               {siteContent.brandName}
             </p>
-            <p className="mt-1 text-xs text-[#A8B8C8]">{siteContent.coachTitle}</p>
+            <p className="mt-1 text-xs text-[#A6C8DE]">{siteContent.coachTitle}</p>
           </div>
 
           <nav aria-label="روابط التذييل" className="flex flex-wrap items-center gap-6">
-            <a href="#about" className="hover:text-[#F4F8FC] whitespace-nowrap">
+            <a href="#about" className="hover:text-[#D9F2FF] whitespace-nowrap">
               عن المدرب
             </a>
-            <a href="#packages" className="hover:text-[#F4F8FC] whitespace-nowrap">
+            <a href="#packages" className="hover:text-[#D9F2FF] whitespace-nowrap">
               الباقات
             </a>
-            <a href="#quiz" className="hover:text-[#F4F8FC] whitespace-nowrap">
+            <a href="#quiz" className="hover:text-[#D9F2FF] whitespace-nowrap">
               اختر باقتك
             </a>
-            <a href="#faq" className="hover:text-[#F4F8FC] whitespace-nowrap">
+            <a href="#faq" className="hover:text-[#D9F2FF] whitespace-nowrap">
               الأسئلة الشائعة
             </a>
-            <a href="#contact" className="hover:text-[#F4F8FC] whitespace-nowrap">
+            <a href="#contact" className="hover:text-[#D9F2FF] whitespace-nowrap">
               الاشتراك
             </a>
           </nav>
@@ -49,7 +49,7 @@ export function Footer({ siteContent }: FooterProps) {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-athletic text-sm font-semibold tracking-wider text-[#8CEBFF] hover:text-[#39D5F5]"
+                className="font-athletic text-sm font-semibold tracking-wider text-[#D9F2FF] hover:text-[#64BFEC]"
               >
                 {social.label}
               </a>
@@ -57,7 +57,7 @@ export function Footer({ siteContent }: FooterProps) {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-[#A8B8C8]/80 sm:flex-row sm:items-center">
+        <div className="mt-6 flex flex-col items-start justify-between gap-3 text-xs text-[#A6C8DE]/80 sm:flex-row sm:items-center">
           <p>© {new Date().getFullYear()} {siteContent.brandName}. جميع الحقوق محفوظة.</p>
           <p>Online Personal Training &amp; Nutrition Coaching</p>
         </div>
